@@ -1,0 +1,21 @@
+
+[Unit]
+Description=Home Server Python Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi3
+WorkingDirectory=/home/pi3/Home-Server
+
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/home/pi3/Home-Server/env/bin/python3 /home/pi3/Home-Server/app.py
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
