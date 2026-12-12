@@ -1,6 +1,6 @@
 import threading
 import time
-from pyrf24 import RF24, RF24_1MBPS, RF24_PA_LOW
+from pyrf24 import RF24, RF24_1MBPS, RF24_PA_LOW, RF24_PA_HIGH
 
 
 class RadioTransmitter:
@@ -25,7 +25,7 @@ class RadioTransmitter:
 
         self._radio.setChannel(channel)
         self._radio.setDataRate(RF24_1MBPS)
-        self._radio.setPALevel(RF24_PA_LOW)
+        self._radio.setPALevel(RF24_PA_HIGH)
         self._radio.openWritingPipe(pipe_address)
         self._radio.stopListening()
 
