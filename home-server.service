@@ -1,21 +1,24 @@
-
 [Unit]
-Description=Home Server Python Application
+Description=Home Server Python Application (C.H.I.P.)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=pi3
-WorkingDirectory=/home/pi3/Home-Server
+User=chip
+SupplementaryGroups=gpio spi
+WorkingDirectory=/home/chip/Home-Server
 
 Environment=PYTHONUNBUFFERED=1
+Environment=RF_SPI_BUS=0
+Environment=RF_SPI_DEVICE=0
+Environment=RF_SPI_SPEED_HZ=500000
+Environment=RF_CE_PIN=XIO-P0
 
-ExecStart=/home/pi3/Home-Server/env/bin/python3 /home/pi3/Home-Server/app.py
+ExecStart=/home/chip/Home-Server/env/bin/python3 /home/chip/Home-Server/app.py
 
 Restart=always
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
-

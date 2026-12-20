@@ -7,9 +7,14 @@ class RelayConfig:
     host: str = os.getenv("RELAY_HOST", "0.0.0.0")
     port: int = int(os.getenv("RELAY_PORT", "5000"))
 
-    # Raspberry Pi nRF24L01 wiring (CE = GPIO 25, CSN = CE0 / SPI0 bus 0)
-    ce_pin: int = int(os.getenv("RF_CE_PIN", "25"))
-    csn_pin: int = int(os.getenv("RF_CSN_PIN", "0"))
+    # C.H.I.P. v1.0 nRF24L01+ wiring:
+    # CSN=CSIPCK, SCK=CSICK, MOSI=CSIHSYNC, MISO=CSIVSYNC (via SPI overlay)
+    # CE=XIO-P0 (PCF8574A I2C expander), IRQ=NC
+    spi_bus: int = int(os.getenv("RF_SPI_BUS", "0"))
+    spi_device: int = int(os.getenv("RF_SPI_DEVICE", "0"))
+    spi_max_speed_hz: int = int(os.getenv("RF_SPI_SPEED_HZ", "500000"))
+    ce_pin: str = os.getenv("RF_CE_PIN", "XIO-P0")
+
     channel: int = int(os.getenv("RF_CHANNEL", "76"))
     pipe_address: bytes = os.getenv("RF_PIPE_ADDRESS", "1Node").encode("utf-8")
     max_retries: int = int(os.getenv("RF_MAX_RETRIES", "3"))
