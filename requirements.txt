@@ -1,0 +1,3 @@
+flask
+pyrf24
+websockets>=13
