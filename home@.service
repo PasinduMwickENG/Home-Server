@@ -1,0 +1,16 @@
+[Unit]
+Description=Home Server %i service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/root/Home-Server
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/root/Home-Server/home.env
+ExecStart=/root/Home-Server/env/bin/python3 /root/Home-Server/%i_service.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

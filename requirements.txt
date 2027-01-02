@@ -1,3 +1,4 @@
 flask
 pyrf24
 websockets>=13
+firebase-admin
